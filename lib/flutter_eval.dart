@@ -279,6 +279,7 @@ class FlutterEvalPlugin implements EvalPlugin {
       $FontWeight.$declaration,
       $FontStyle.$declaration,
       $TextDirection.$declaration,
+      $TextAlign.$declaration,
       $VerticalDirection.$declaration,
       $TextBaseline.$declaration,
       $Axis.$declaration,
@@ -684,6 +685,7 @@ class FlutterEvalPlugin implements EvalPlugin {
       ..registerBridgeEnumValues('dart:ui', 'FontStyle', $FontStyle.$values)
       ..registerBridgeEnumValues(
           'dart:ui', 'TextDirection', $TextDirection.$values)
+      ..registerBridgeEnumValues('dart:ui', 'TextAlign', $TextAlign.$values)
       ..registerBridgeEnumValues(
           'dart:ui', 'TextBaseline', $TextBaseline.$values)
       ..registerBridgeEnumValues(

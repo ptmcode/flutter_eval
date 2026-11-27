@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_eval/src/foundation/key.dart';
 import 'package:flutter_eval/src/painting/inline_span.dart';
 import 'package:flutter_eval/src/painting/text_style.dart';
+import 'package:flutter_eval/src/sky_engine/ui/text.dart';
 import 'package:flutter_eval/src/widgets/framework.dart';
 
 /// dart_eval wrapper for [Text]
@@ -25,6 +26,18 @@ class $Text implements Text, $Instance {
               'key', BridgeTypeAnnotation($Key.$type, nullable: true), true),
           BridgeParameter('style',
               BridgeTypeAnnotation($TextStyle.$type, nullable: true), true),
+          BridgeParameter('textAlign',
+              BridgeTypeAnnotation($TextAlign.$type, nullable: true), true),
+          BridgeParameter(
+              'maxLines',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int),
+                  nullable: true),
+              true),
+          BridgeParameter(
+              'softWrap',
+              BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool),
+                  nullable: true),
+              true),
         ])),
         'rich': BridgeConstructorDef(
             BridgeFunctionDef(returns: BridgeTypeAnnotation($type), params: [
@@ -48,6 +61,9 @@ class $Text implements Text, $Instance {
       args[0]!.$value,
       key: args[1]?.$value,
       style: args[2]?.$value,
+      textAlign: args[3]?.$value,
+      maxLines: args[4]?.$value,
+      softWrap: args[5]?.$value,
     ));
   }
 
@@ -170,6 +186,9 @@ class $Text implements Text, $Instance {
 
   @override
   TextScaler? get textScaler => $value.textScaler;
+
+  @override
+  Hyphens? get hyphens => $value.hyphens;
 
   @override
   String? get semanticsIdentifier => $value.semanticsIdentifier;

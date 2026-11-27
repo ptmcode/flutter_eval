@@ -1,6 +1,7 @@
 import 'package:dart_eval/dart_eval_bridge.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_eval/src/material/app_bar.dart';
+import 'package:flutter_eval/src/sky_engine/ui/painting.dart';
 import 'package:flutter_eval/src/material/floating_action_button.dart';
 import 'package:flutter_eval/src/material/snack_bar.dart';
 
@@ -25,6 +26,8 @@ class $Scaffold implements $Instance {
                   'body', BridgeTypeAnnotation($Widget.$type), true),
               BridgeParameter('floatingActionButton',
                   BridgeTypeAnnotation($FloatingActionButton.$type), true),
+              BridgeParameter('backgroundColor',
+                  BridgeTypeAnnotation($Color.$type, nullable: true), true),
             ]))
       },
       wrap: true);
@@ -34,6 +37,7 @@ class $Scaffold implements $Instance {
       appBar: args[0]?.$value,
       body: args[1]?.$value,
       floatingActionButton: args[2]?.$value,
+      backgroundColor: args[3]?.$value,
     ));
   }
 

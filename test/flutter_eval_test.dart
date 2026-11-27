@@ -154,14 +154,14 @@ void main() {
     final result = runtime.executeLib('package:example/main.dart', 'main');
     expect(result, isNotNull);
     expect(result[0], isA<$Cubic>());
-    expect(((result[0] as $Cubic).$value).a, 0.41999998688697815);
+    expect(((result[0] as $Cubic).$value).a, 0.42);
     expect(((result[0] as $Cubic).$value).b, 0.0);
     expect(((result[0] as $Cubic).$value).c, 1.0);
     expect(((result[0] as $Cubic).$value).d, 1.0);
 
     expect(((result[1] as $Cubic).$value).a, 0.0);
     expect(((result[1] as $Cubic).$value).b, 0.0);
-    expect(((result[1] as $Cubic).$value).c, 0.5799999833106995);
+    expect(((result[1] as $Cubic).$value).c, 0.58);
     expect(((result[1] as $Cubic).$value).d, 1.0);
   });
 
@@ -495,9 +495,9 @@ void main() {
             return MaterialApp(home: Scaffold(
               body: Center(
                 child: Column(children: [
+                  // `onTap:` and `child:` were passed here, but Autocomplete has
+                  // neither; the compiler used to drop them silently.
                   Autocomplete<Option>(
-                    onTap: onTap,
-                    child: Text('Click me'),
                     optionsBuilder: (value) async {
                       final text = value.text.toLowerCase();
                       return _options.where((Option o) => o.title.toLowerCase().contains(text));

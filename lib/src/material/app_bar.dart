@@ -39,6 +39,11 @@ class $AppBar implements $Instance {
                   'shadowColor', BridgeTypeAnnotation($Color.$type), true),
               BridgeParameter(
                   'backgroundColor', BridgeTypeAnnotation($Color.$type), true),
+              BridgeParameter(
+                  'centerTitle',
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool),
+                      nullable: true),
+                  true),
             ]))
       },
       wrap: true);
@@ -57,6 +62,7 @@ class $AppBar implements $Instance {
       elevation: args[6]?.$value,
       shadowColor: args[7]?.$value,
       backgroundColor: args[8]?.$value,
+      centerTitle: args[9]?.$value,
     ));
   }
 

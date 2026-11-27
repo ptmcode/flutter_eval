@@ -41,7 +41,8 @@ class $Spacer implements $Instance {
   static $Value? $new(Runtime runtime, $Value? target, List<$Value?> args) {
     return $Spacer.wrap(Spacer(
       key: args[0]?.$value,
-      flex: args[1]?.$value,
+      // An omitted `flex` arrives as null; Flutter's default is 1.
+      flex: args[1]?.$value ?? 1,
     ));
   }
 

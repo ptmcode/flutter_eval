@@ -38,6 +38,16 @@ class $TextField implements $Instance {
                   BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.function),
                       nullable: true),
                   true),
+              BridgeParameter(
+                  'obscureText',
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.bool),
+                      nullable: true),
+                  true),
+              BridgeParameter(
+                  'maxLines',
+                  BridgeTypeAnnotation(BridgeTypeRef(CoreTypes.int),
+                      nullable: true),
+                  true),
             ]))
       },
       wrap: true);
@@ -57,6 +67,10 @@ class $TextField implements $Instance {
           ? null
           : (value) =>
               (args[4]! as EvalCallable).call(runtime, null, [$String(value)]),
+      obscureText: args[5]?.$value ?? false,
+      // A password field must be single-line; otherwise an omitted
+      // `maxLines` keeps Flutter's default of 1.
+      maxLines: args[6]?.$value ?? 1,
     ));
   }
 

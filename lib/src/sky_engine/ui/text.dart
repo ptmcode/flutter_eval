@@ -87,6 +87,40 @@ class $FontWeight implements $Instance {
   }
 }
 
+/// dart_eval wrapper for [TextAlign]
+class $TextAlign implements $Instance {
+  static const $type = BridgeTypeRef(BridgeTypeSpec('dart:ui', 'TextAlign'));
+
+  static const $declaration = BridgeEnumDef($type,
+      values: ['left', 'right', 'center', 'justify', 'start', 'end'],
+      fields: {});
+
+  static final $values = TextAlign.values
+      .asNameMap()
+      .map((key, value) => MapEntry(key, $TextAlign.wrap(value)));
+
+  const $TextAlign.wrap(this.$value);
+
+  @override
+  final TextAlign $value;
+
+  @override
+  TextAlign get $reified => $value;
+
+  @override
+  $Value? $getProperty(Runtime runtime, String identifier) {
+    throw UnimplementedError();
+  }
+
+  @override
+  int $getRuntimeType(Runtime runtime) => runtime.lookupType($type.spec!);
+
+  @override
+  void $setProperty(Runtime runtime, String identifier, $Value value) {
+    throw UnimplementedError();
+  }
+}
+
 class $TextDirection implements $Instance {
   static const $type =
       BridgeTypeRef(BridgeTypeSpec('dart:ui', 'TextDirection'));
